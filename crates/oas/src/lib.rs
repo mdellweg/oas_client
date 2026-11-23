@@ -2,7 +2,6 @@ mod oas;
 mod spec;
 
 pub use crate::spec::{OasSpec, Request, Response};
-use crate::spec::RequestBuilder;
 use anyhow::{Result, anyhow};
 use log::{debug, info};
 use serde_json::Value;
@@ -37,6 +36,22 @@ impl OasClient {
             base_url: base_url.to_owned(),
             doc_href: None,
             client: reqwest::Client::new(),
+            parsed_spec,
+            spec_semaphore: Semaphore::new(1),
+        })
+    }
+
+    pub async fn from_doc_href(base_url: &str, doc_href: &str) -> Result<Self> {
+        let client = reqwest::Client::new();
+        let url = base_url.to_string() + doc_href;
+        let response = client.get(url).send().await?.error_for_status()?;
+        let api_docs = response.text().await?;
+        let parsed_spec = OnceLock::new();
+        parsed_spec.set(OasSpec::try_new(&api_docs)?).unwrap();
+        Ok(Self {
+            base_url: base_url.to_owned(),
+            doc_href: Some(doc_href.to_owned()),
+            client,
             parsed_spec,
             spec_semaphore: Semaphore::new(1),
         })

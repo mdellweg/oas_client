@@ -195,7 +195,7 @@ mod test {
     mod request_builder {
         use serde_json::json;
 
-use super::*;
+        use super::*;
 
         #[test]
         fn derives_method_and_path_from_opertion_id() {

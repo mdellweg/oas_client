@@ -6,14 +6,13 @@ authors = ["Matthias Dellweg"]
 publish = false
 
 [dependencies]
-log = "0.4.29"
-pyo3 = { version = "0.29.3", features = ["anyhow"] }
-reqwest = { version = "0.13.2", features = ["json"] }
+log = "0.4"
+reqwest = { version = "0.13", features = ["json"] }
 tokio = "1.53.1"
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
-anyhow = "1.0.104"
-jsonschema = "0.61.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+jsonschema = "0.66"
 jaq-core = "3.1.2"
 
 [dev-dependencies]
